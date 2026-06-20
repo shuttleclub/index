@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songs for the Wilderness — Horatius Bonar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #1a1208;
+    --parchment: #f5f0e6;
+    --gold:      #8b6914;
+    --gold-light:#c9a84c;
+    --muted:     #6b5c3e;
+    --rule:      #c9a84c44;
+    --white:     #fffdf7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--parchment);
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, #3a2a0a44 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .header-rule {
+    width: 80px;
+    height: 1px;
+    background: var(--gold-light);
+    margin: 1.5rem auto;
+  }
+
+  .header-meta {
+    font-style: italic;
+    color: #c8bfa8;
+    font-size: 1rem;
+  }
+
+  /* ── ORNAMENT ── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin: 0.5rem 0;
+    letter-spacing: 0.3em;
+  }
+
+  /* ── NAV / INDEX ── */
+  .index-section {
+    max-width: 860px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .index-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .song-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.4rem 2rem;
+    list-style: none;
+  }
+
+  .song-index li a {
+    color: var(--muted);
+    text-decoration: none;
+    font-style: italic;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    border-bottom: 1px dotted transparent;
+  }
+
+  .song-index li a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold-light);
+  }
+
+  .song-index li::before {
+    content: '✦ ';
+    color: var(--gold-light);
+    font-size: 0.6rem;
+    vertical-align: middle;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 6rem;
+  }
+
+  /* ── SONG CARD ── */
+  .song {
+    margin-bottom: 5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .song-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .song-number {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .song h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .scripture {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.5;
+    border-left: 2px solid var(--gold-light);
+    padding-left: 1rem;
+    text-align: left;
+  }
+
+  .song-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold-light);
+    margin: 0 auto 2rem;
+  }
+
+  /* ── VERSES ── */
+  .verse {
+    margin-bottom: 1.5rem;
+    white-space: pre-line;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  .verse.indented {
+    padding-left: 2em;
+  }
+
+  .refrain {
+    margin: 1.5rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 3px solid var(--gold-light);
+    background: #f0e8d044;
+    font-style: italic;
+    white-space: pre-line;
+    line-height: 1.85;
+  }
+
+  /* ── BETWEEN SONGS ── */
+  .song-end {
+    text-align: center;
+    color: var(--gold-light);
+    margin-top: 3rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.4em;
+  }
+
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 4rem 0;
+  }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+  .back-top:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #9e8e72;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--gold-light); font-style: normal; }
+
+  @media (max-width: 600px) {
+    .song-index { grid-template-columns: 1fr; }
+    .verse { font-size: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <p class="header-eyebrow">Horatius Bonar · Third Edition · MDCCCL</p>
+  <h1>Songs for the <em>Wilderness</em></h1>
+  <div class="header-rule"></div>
+  <p class="header-meta">"I will sing unto the Lord as long as I live; I will sing praise to my God while I have my being."<br>— Psalm civ. 33</p>
+</header>
+
+<!-- INDEX -->
+<section class="index-section">
+  <h2>Contents</h2>
+  <ul class="song-index">
+    <li><a href="#lost-but-found">Lost But Found</a></li>
+    <li><a href="#childs-prayer">Child's Prayer</a></li>
+    <li><a href="#fulness-of-jesus">The Fulness of Jesus</a></li>
+    <li><a href="#gods-israel">God's Israel</a></li>
+    <li><a href="#word-made-flesh">The Word Made Flesh</a></li>
+    <li><a href="#morning-hymn">Morning Hymn</a></li>
+    <li><a href="#labour-for-christ">Labour for Christ</a></li>
+    <li><a href="#valley-of-baca">The Valley of Baca</a></li>
+    <li><a href="#worlds-emptiness">The World's Emptiness</a></li>
+    <li><a href="#jesus-is-mine">Jesus Is Mine</a></li>
+    <li><a href="#the-invitation">The Invitation</a></li>
+    <li><a href="#just-as-i-am">Just As I Am</a></li>
+  </ul>
+</section>
+
+<main>
+
+  <!-- 1. LOST BUT FOUND -->
+  <article class="song" id="lost-but-found">
+    <div class="song-header">
+      <p class="song-number">I</p>
+      <h2>Lost But Found</h2>
+      <p class="scripture">Ye were as sheep going astray; but are now returned unto the shepherd and Bishop of your souls.—1 Pet. ii. 25.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">I was a wand'ring sheep,
+    I did not love the fold:
+I did not love my Shepherd's voice,
+    I would not be controlled.
+I was a wayward child,
+    I did not love my home,
+I did not love my father's voice,
+    I loved afar to roam.</div>
+
+    <div class="verse">The Shepherd sought his sheep,
+    The father sought his child,
+They followed me o'er vale and hill,
+    O'er deserts waste and wild.
+They found me nigh to death,
+    Famished, and faint, and lone;
+They bound me with the bands of love;
+    They saved the wandering one!</div>
+
+    <div class="verse">They spoke in tender love,
+    They raised my drooping head:
+They gently closed my bleeding wounds,
+    My fainting soul they fed.
+They washed my filth away,
+    They made me clean and fair;
+They brought me to my home in peace,—
+    The long-sought wanderer!</div>
+
+    <div class="verse">Jesus my Shepherd is,
+    'Twas he that loved my soul,
+'Twas He that washed me in his blood,
+    'Twas He that made me whole.
+'Twas He that sought the lost,
+    That found the wandering sheep,
+'Twas He that brought me to the fold,—
+    'Tis He that still doth keep.</div>
+
+    <div class="verse">I was a wandering sheep,
+    I would not be controlled:
+But now I love my Shepherd's voice,
+    I love, I love the fold.
+I was a wayward child;
+    I once preferred to roam,
+But now I love my Father's voice,—
+    I love, I love his home.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 2. CHILD'S PRAYER -->
+  <article class="song" id="childs-prayer">
+    <div class="song-header">
+      <p class="song-number">II</p>
+      <h2>Child's Prayer</h2>
+      <p class="scripture">They that seek me early shall find me.—Prov. viii. 17.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Holy Father! hear my cry,
+Holy Saviour! bend thine ear,
+Holy Spirit! come thou nigh,—
+Father, Saviour, Spirit, hear.</div>
+
+    <div class="verse">Father, I am dead in sin,
+Saviour, I thy mercy crave,
+Gracious Spirit, make me clean;
+Father, Son, and Spirit save.</div>
+
+    <div class="verse">Father, let me taste thy love,
+Saviour, fill my soul with peace,
+Spirit, come my heart to move;
+Father, Son, and Spirit bless.</div>
+
+    <div class="verse">Father, Son, and Spirit,—thou
+One Jehovah, shed abroad
+All thy grace within me now;
+Be my Father and my God.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 3. THE FULNESS OF JESUS -->
+  <article class="song" id="fulness-of-jesus">
+    <div class="song-header">
+      <p class="song-number">III</p>
+      <h2>The Fulness of Jesus</h2>
+      <p class="scripture">He was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him, and with his stripes we are healed.—Isaiah liii. 5.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">I lay my sins on Jesus,
+    The spotless Lamb of God;
+He bears them all and frees us
+    From the accursed load.
+I bring my guilt to Jesus
+    To wash my crimson stains,
+White in his blood most precious,
+    Till not a spot remains.</div>
+
+    <div class="verse">I lay my wants on Jesus;
+    All fulness dwells in Him.
+He heals all my diseases,
+    He doth my soul redeem.
+I lay my griefs on Jesus,
+    My burdens and my cares;
+He from them all releases,—
+    He all my sorrows shares.</div>
+
+    <div class="verse">I rest my soul on Jesus,—
+    This weary soul of mine;
+His right hand me embraces,
+    I on his breast recline.
+
+I love the name of Jesus,
+    Immanuel, Christ the Lord,
+Like fragrance on the breezes,
+    His name abroad is poured.</div>
+
+    <div class="verse">I long to be like Jesus,
+    Meek, loving, lowly, mild,
+I long to be like Jesus,
+    The Father's holy child.
+I long to be with Jesus
+    Amid the heavenly throng,
+To sing with saints his praises,
+    To learn the angel's song.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 4. GOD'S ISRAEL -->
+  <article class="song" id="gods-israel">
+    <div class="song-header">
+      <p class="song-number">IV</p>
+      <h2>God's Israel</h2>
+      <p class="scripture">Jerusalem which is above is free, which is the mother of us all.—Gal. iv. 26.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Happy sons of Israel,
+That in pleasant Canaan dwell;
+Happy they, but happier we,
+If Jehovah's own we be.</div>
+
+    <div class="verse">Happy citizens who wait
+Within Salem's hallowed gate;
+Happy they, but happier we
+Who the heavenly Salem see.</div>
+
+    <div class="verse">Happy sons of Levi there,
+Who within thy house of prayer
+Always stand; but happier we,
+Day and night still praising Thee.</div>
+
+    <div class="verse">For Jerusalem above
+Is the city that we love,—
+Jerusalem our home we call,—
+Heavenly mother of us all.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 5. THE WORD MADE FLESH -->
+  <article class="song" id="word-made-flesh">
+    <div class="song-header">
+      <p class="song-number">V</p>
+      <h2>The Word Made Flesh</h2>
+      <p class="scripture">Ye know the grace of our Lord Jesus Christ, that though he was rich, yet for your sakes he became poor, that ye through his poverty might be rich.—2 Cor. viii. 9.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">The Son of God in mighty love,
+    Came down to Bethlehem for me;
+Forsook his throne of light above,
+    An infant upon earth to be.</div>
+
+    <div class="verse">In love, the Father's sinless child
+    Sojourned at Nazareth for me;
+With sinners dwelt the undefiled,
+    The Holy One in Galilee.</div>
+
+    <div class="verse">Jesus, whom angel-hosts adore,
+    Became a man of griefs for me;
+In love, though rich, becoming poor,
+    That I through him enriched might be.</div>
+
+    <div class="verse">Though Lord of all, above, below,
+    He went to Olivet for me;
+There drank my cup of wrath and woe,
+    When bleeding in Gethsemane.</div>
+
+    <div class="verse">The ever-blessed Son of God
+    Went up to Calvary for me;
+There paid my debt, there bore my load,
+    In his own body on the tree.</div>
+
+    <div class="verse">Jesus, whose dwelling is the skies,
+    Went down into the grave for me;
+There overcame my enemies,
+    There won the glorious victory.</div>
+
+    <div class="verse">In love the whole dark path he trod,
+    To consecrate a way for me;
+Each bitter footstep marked with blood,
+    From Bethlehem to Calvary.</div>
+
+    <div class="verse">'Tis finished all; the veil is rent,
+    The welcome sure, the access free;
+Now then we leave our banishment,
+    O Father, to return to thee.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 6. MORNING HYMN -->
+  <article class="song" id="morning-hymn">
+    <div class="song-header">
+      <p class="song-number">VI</p>
+      <h2>Morning Hymn</h2>
+      <p class="scripture">He wakeneth morning by morning; He wakeneth mine ear to hear.—Isa. l. 4.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">The morning, the bright and the beautiful morning
+Is up, and the sunshine is all on the wing,
+With its fresh flush of gladness the landscape adorning,
+A gladness which nothing but morning can bring.
+The earth is awaking, the sky and the ocean,
+The river and forest, the mountain and plain;
+The city is stirring its living commotion,
+And the pulse of the world is reviving again.</div>
+
+    <div class="verse">And we, too awake, for our heavenly Father
+Who soothed us so gently to sleep on his breast,
+And made the soft stillness of evening gather
+Around us, now calls us again from our rest.</div>
+
+    <div class="verse">But ere to our labours and duties returning,
+We hasten to give him the praise that is meet,
+And in solemn devotion, the first hours of morning,
+Our freest and freshest we lay at his feet.</div>
+
+    <div class="verse">On, happy in heart, not a moment delaying,
+In the breeze of the dawning so pleasant and cool,
+No loitering, no lingering, no trifling, no playing,
+But eager and active, we haste to the school.</div>
+
+    <div class="verse">How sweet are its hours that shine o'er us so brightly;
+How pleasant its lessons, how short seems the day;
+The hours are but moments, they fly off so lightly,
+When we are so busy, so cheerful, and gay.</div>
+
+    <div class="verse">Then away to the school in the sweet summer morning,
+God's blessing upon us, his light on our road;
+And let all the lessons we daily are learning,
+Be only to bring us more surely to God.
+Now, let us haste to our heavenly Father,
+And ere the fair skies of life's dawning be dim,
+Let us come with glad hearts, let us come altogether,
+And the morn of our youth let us hallow to Him.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 7. LABOUR FOR CHRIST -->
+  <article class="song" id="labour-for-christ">
+    <div class="song-header">
+      <p class="song-number">VII</p>
+      <h2>Labour for Christ</h2>
+      <p class="scripture">I know thy works, and labour, and patience.—Rev. iii.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Go labour on! spend and be spent,—
+    Thy joy to do thy Father's will;
+It is the way the Master went,
+    Should not the servant tread it still?</div>
+
+    <div class="verse">Go labour on! 'tis not for nought,
+    All earthly loss is heavenly gain;
+Men heed thee not, men praise thee not;
+    The Master praises! what are men?</div>
+
+    <div class="verse">Go labour on! enough, enough,
+    If Jesus praise thee, if He deign
+To notice ev'n thy willing mind,
+    No toil for him shall be in vain.</div>
+
+    <div class="verse">Go labour on! thy hands are weak,
+    Thy knees are faint, thy soul cast down;
+Yet falter not,—the prize is near,
+    The throne, the kingdom, and the crown.</div>
+
+    <div class="verse">Go labour on,—while it is day,
+    The long dark night is hastening on;
+Speed, speed thy work,—up from thy sloth,
+    It is not thus that souls are won.</div>
+
+    <div class="verse">See thousands dying at your side,
+    Your brethren, kindred, friends of home;
+See millions perishing afar,
+    Haste brethren, to the rescue come.</div>
+
+    <div class="verse">Toil on, toil on; rebuke, exhort,
+    Be wise the souls of men to win;
+Go forth into the world's highway,
+    Intreat, compel them to come in.</div>
+
+    <div class="verse">Toil on, toil on; thou soon shalt find
+    For labour rest, for exile home;
+Soon shalt thou hear the Bridegroom's voice,
+    The midnight peal, "Behold I come."</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 8. THE VALLEY OF BACA -->
+  <article class="song" id="valley-of-baca">
+    <div class="song-header">
+      <p class="song-number">VIII</p>
+      <h2>The Valley of Baca</h2>
+      <p class="scripture">He passing through the valley of Baca, make it a well.—Psalm lxxxiv. 6.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Weep pilgrim, weep! yet not for the sorrow
+Which follows thy steps in this wilderness way;
+And not as the hopeless who darken to-morrow,
+With cares which might well be enough for to-day:
+The days of thy mourning an end soon shall see,
+There are songs in the valley of Baca for thee!</div>
+
+    <div class="verse">Mourn pilgrim! sadly and bitterly mourn!
+For this is the valley of shadows and tears;
+Yet not for past pleasures which may not return,
+Nor childhood's decay with its young happy years.
+There are causes of sorrow, more sad and more true,
+Yet songs in the valley of Baca for you!</div>
+
+    <div class="verse">Sigh, Christian pilgrim! for sins deeply sigh
+Which crucify Jesus again and again;
+Let rivers of water flow down from your eye,
+That He the Belov'd is rejected of men;
+Yet healing is found in the blood of the Tree,
+There are songs in the valley of Baca for thee!</div>
+
+    <div class="verse">Joy, pilgrim joy! 'mid thy bosom's deep swelling,
+Look up! there are fountains of life by the way:
+There are springs from the rock in the wilderness swelling;
+There is comfort for thee, if that Rock be thy stay,—
+A sinner forgiven! a bondsman made free!
+Who should sing in the valley of Baca like thee!</div>
+
+    <div class="verse">Joy, pilgrim sing! let the theme of thy singing
+Be Jesus the Conqueror, Jesus the Lamb!
+Let all the wide earth with his glory be ringing;
+Let thy praises for ever ascend to His name.
+Thy journey is rough, but the way is not long;
+Through the valley of Baca let Christ be thy song.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 9. THE WORLD'S EMPTINESS -->
+  <article class="song" id="worlds-emptiness">
+    <div class="song-header">
+      <p class="song-number">IX</p>
+      <h2>The World's Emptiness</h2>
+      <p class="scripture">For the fashion of this world passeth away.—1 Cor. vii. 31.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">O 'tis not what we fancied it—
+This world, this world of ours;
+We thought its skies were sunshine all,
+And all its fields were flowers.
+But its skies are soon o'erclouded,
+Its flowers they fade away;
+Our youthful hopes are vanishing,
+Our early joys decay.</div>
+
+    <div class="verse">But another light is breaking,
+Which beams from heaven on high;
+And other flowers are blossoming,
+Which cannot fade or die.
+There's a brighter land above us,
+To which we seek to come;
+Our sure and quiet resting-place,
+Our everlasting home.</div>
+
+    <div class="verse">Its fields are ever beautiful,
+Its skies are ever fair,
+Its day is always clear and bright,
+For Christ its sun is there.
+O Sun of Righteousness arise!
+Thy light upon us beam;
+For all this life is but a sleep,
+And all this world a dream.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 10. JESUS IS MINE -->
+  <article class="song" id="jesus-is-mine">
+    <div class="song-header">
+      <p class="song-number">X</p>
+      <h2>Jesus Is Mine</h2>
+      <p class="scripture">Until the day break, and the shadows flee away, I will get me to the mountain of myrrh, and to the hill of frankincense.—Song. iv. 6.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Pass away earthly joy,
+                Jesus is mine!
+Break every mortal tie,
+                Jesus is mine!
+Dark is the wilderness;
+Distant the resting-place;
+Jesus alone can bless:—
+                Jesus is mine.</div>
+
+    <div class="verse">Tempt not my soul away,—
+                Jesus is mine!
+Here would I ever stay,
+                Jesus is mine!
+Perishing things of clay,
+Born but for one brief day,
+Pass from my heart away,
+                Jesus is mine!</div>
+
+    <div class="verse">Fare ye well, dreams of night,
+                Jesus is mine!
+Mine is a dawning bright,
+                Jesus is mine!
+All that my soul has tried
+Left but a dismal void,
+Jesus has satisfied,
+                Jesus is mine!</div>
+
+    <div class="verse">Farewell mortality,
+                Jesus is mine!
+Welcome eternity,
+                Jesus is mine!
+Welcome ye scenes of rest,
+Welcome ye mansions blest,
+Welcome a Saviour's breast,
+                Jesus is mine!</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 11. THE INVITATION -->
+  <article class="song" id="the-invitation">
+    <div class="song-header">
+      <p class="song-number">XI</p>
+      <h2>The Invitation</h2>
+      <p class="scripture">Whosoever will, let him take the water of life freely.—Rev. xxii. 17.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Ho ye thirsty! parch'd and fainting,
+    Here are waters, turn and see!
+To the thirstiest, poorest, vilest,
+    Without money, all is free—
+        Thirsty sinner!
+Drink and stay not, 'tis for thee.</div>
+
+    <div class="verse">Ho ye weary! toiling, burden'd,
+    With a world of woes opprest;
+Come!—it is thy Lord invites thee,
+    Lay thy head upon my breast.
+        Weary sinner!
+Come to Jesus, come and rest.</div>
+
+    <div class="verse">Ho ye wounded! bruised, broken,
+    Come, and health divine receive;
+Look to him who heals the wounded,
+    He alone can healing give.
+        Wounded sinner!
+Look to Jesus, look and live.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+  <hr class="section-rule">
+
+  <!-- 12. JUST AS I AM -->
+  <article class="song" id="just-as-i-am">
+    <div class="song-header">
+      <p class="song-number">XII</p>
+      <h2>Just As I Am</h2>
+      <p class="scripture">Him that cometh to me I will in no wise cast out.—John vi. 37.</p>
+      <div class="song-divider"></div>
+    </div>
+
+    <div class="verse">Just as I am—without one plea
+But that thy blood was shed for me,
+And that thou bid'st me come to Thee,
+    O Lamb of God, I come.</div>
+
+    <div class="verse">Just as I am—and waiting not
+To rid my soul of one dark spot—
+To Thee whose blood can cleanse each blot,
+    O Lamb of God, I come.</div>
+
+    <div class="verse">Just as I am—tho' toss'd about
+With many a conflict, many a doubt,
+Fightings within and fears without,
+    O Lamb of God, I come.</div>
+
+    <div class="verse">Just as I am—poor, wretched, blind,
+Sight, riches, healing of the mind,
+Yea, all I need in Thee to find—
+    O Lamb of God, I come.</div>
+
+    <div class="verse">Just as I am—thou wilt receive,
+Wilt welcome, pardon, cleanse, relieve,
+Because thy promise I believe,
+    O Lamb of God, I come.</div>
+
+    <div class="verse">Just as I am—thy love I own
+Has broken every barrier down;
+Now to be thine, yea, thine alone—
+    O Lamb of God, I come.</div>
+
+    <div class="song-end">✦ ✦ ✦</div>
+    <a class="back-top" href="#top">↑ Back to contents</a>
+  </article>
+
+</main>
+
+<footer>
+  <p><strong>Songs for the Wilderness</strong> — Horatius Bonar</p>
+  <p>Third Edition · Kelso: J. &amp; J. H. Rutherfurd · MDCCCL (1850)</p>
+  <p style="margin-top:0.75rem; font-size:0.8rem; color:#6b5c3e;">This work is in the public domain.</p>
+</footer>
+
+</body>
+</html>
